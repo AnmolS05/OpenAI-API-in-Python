@@ -32,3 +32,19 @@ This project demonstrates how to set up and use the OpenAI Python API, including
    ```bash
    python 03_temperature_comparison.py
    ```
+
+## Architecture
+
+The three scripts share the same client setup. Only the interactive example keeps a conversation history. Tests substitute an in-memory client and require no API key.
+
+```mermaid
+flowchart TD
+    n0["Terminal"] --> n1["Python script"] --> n2["OpenAI client"] --> n3["Chat completions"]
+    n3["Chat completions"] --> n0["Terminal"]
+```
+
+### Run tests
+
+```sh
+python -m unittest test_examples.py
+```
